@@ -1,4 +1,39 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# SQLite database & runtime sidecars
 quiz.db
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Graphify & indexer outputs
 graphify-out/
+.graph-indexer/
+
+# OS, editor & local tooling
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+*.tmp
+*.bak
+~$*
+.vscode/
+.idea/
+.claude/
+.env
+.env.*
