@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: Online Quiz Portal",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Ballpoint Blue-Black", "canonical": "#172033", "tonalRamp": ["#0c1220", "#172033", "#27365c", "#44506b", "#6b7799", "#b9c1d4", "#dde1ec", "#e8ebf4"] },
+      "ink-hover": { "role": "primary", "displayName": "Ink Hover", "canonical": "#27365c" },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#44506b" },
+      "ink-tint": { "role": "neutral", "displayName": "Ink Tint", "canonical": "#e8ebf4" },
+      "omr-vermilion": { "role": "secondary", "displayName": "OMR Vermilion", "canonical": "#c2410c", "tonalRamp": ["#5a1e06", "#8a2f0a", "#c2410c", "#e2673a", "#f08a5d", "#f6b08f", "#f2c3ad", "#fdf1eb"] },
+      "omr-tint": { "role": "secondary", "displayName": "Vermilion Wash", "canonical": "#fdf1eb" },
+      "omr-line": { "role": "secondary", "displayName": "Vermilion Rule", "canonical": "#f2c3ad" },
+      "ground": { "role": "neutral", "displayName": "Cool Ground", "canonical": "#f3f4f8" },
+      "sheet": { "role": "neutral", "displayName": "Sheet White", "canonical": "#ffffff" },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#dde1ec" },
+      "line-strong": { "role": "neutral", "displayName": "Firm Line", "canonical": "#b9c1d4" },
+      "error": { "role": "neutral", "displayName": "Error", "canonical": "#b42318" },
+      "error-tint": { "role": "neutral", "displayName": "Error Tint", "canonical": "#fdecea" },
+      "grade-a": { "role": "tertiary", "displayName": "Pass Green", "canonical": "#166534", "tonalRamp": ["#0b3a1d", "#166534", "#15803d", "#22a355", "#4ade80", "#86efac", "#bbf7d0", "#dcfce7"] },
+      "grade-a-tint": { "role": "tertiary", "displayName": "Pass Green Tint", "canonical": "#dcfce7" },
+      "grade-b": { "role": "tertiary", "displayName": "Ledger Blue", "canonical": "#1e40af", "tonalRamp": ["#13286b", "#1e40af", "#2b55d6", "#4f74ea", "#7f9bf2", "#a9bcf7", "#c9d5fb", "#e0e7ff"] },
+      "grade-b-tint": { "role": "tertiary", "displayName": "Ledger Blue Tint", "canonical": "#e0e7ff" },
+      "grade-c": { "role": "tertiary", "displayName": "Amber Brown", "canonical": "#92400e", "tonalRamp": ["#5a2708", "#92400e", "#a16207", "#c58a12", "#e2b13a", "#f2d27a", "#f9e5a8", "#fef3c7"] },
+      "grade-c-tint": { "role": "tertiary", "displayName": "Amber Tint", "canonical": "#fef3c7" },
+      "grade-c-earned": { "role": "tertiary", "displayName": "Ochre", "canonical": "#a16207" },
+      "grade-fail": { "role": "tertiary", "displayName": "Fail Red", "canonical": "#b42318", "tonalRamp": ["#5e120c", "#8c1a12", "#b42318", "#d6493d", "#ea7a70", "#f3aaa3", "#f9cfcb", "#fde8e7"] },
+      "grade-fail-tint": { "role": "tertiary", "displayName": "Fail Tint", "canonical": "#fde8e7" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "One page heading per view." },
+      "title": { "displayName": "Title", "purpose": "Question stems; ledes at the same size in 400 Soft Ink." },
+      "body": { "displayName": "Body", "purpose": "Table cells and running text." },
+      "label": { "displayName": "Label", "purpose": "Form labels, badges, sheet-panel headings (700, vermilion), small buttons." },
+      "small": { "displayName": "Small", "purpose": "Table header labels, grade chips, bubble letters, sub-lines." },
+      "mono": { "displayName": "Mono", "purpose": "Inline code such as demo usernames." }
+    },
+    "shadows": [
+      { "name": "table-lift", "value": "0 1px 2px rgb(23 32 51 / 0.06), 0 4px 12px rgb(23 32 51 / 0.06)", "purpose": "Data tables only; sheets and panels stay flat." },
+      { "name": "bubble-halo", "value": "0 0 0 2px #ffffff, 0 0 0 3.5px #c2410c", "purpose": "Drawn vermilion ring round the filled Attempted badge dot." }
+    ],
+    "motion": [
+      { "name": "bubble-fill", "value": "120ms ease-out (background-color, border-color, color)", "purpose": "Ink fills a chosen answer bubble." },
+      { "name": "control-state", "value": "150ms ease-out (background-color, border-color)", "purpose": "Button hover." },
+      { "name": "reduced-motion", "value": "transition: none", "purpose": "All transitions removed under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "960px" },
+      { "name": "phone", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one ink action per view: Log in, Start quiz, Submit, Go to my dashboard.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Start quiz</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1.5px solid transparent; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease-out, border-color 0.15s ease-out; } .ds-btn-primary { background: var(--ink, #172033); color: #fff; } .ds-btn-primary:hover { background: var(--ink-hover, #27365c); } .ds-btn:focus-visible { outline: 3px solid var(--omr, #c2410c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary navigation such as Back to quizzes.",
+      "html": "<button class=\"ds-btn-ghost\">Back to quizzes</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--line-strong, #b9c1d4); border-radius: 6px; background: transparent; color: var(--ink, #172033); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease-out; } .ds-btn-ghost:hover { background: var(--ink-tint, #e8ebf4); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--omr, #c2410c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Login fields with the label above.",
+      "html": "<label class=\"ds-field\"><span>Username</span><input class=\"ds-input\" type=\"text\" value=\"student1\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font-size: 0.9375rem; font-weight: 600; color: #172033; } .ds-input { min-height: 46px; padding: 0 14px; font: inherit; font-weight: 400; color: #172033; background: #fff; border: 1.5px solid #b9c1d4; border-radius: 6px; } .ds-input:focus-visible { border-color: #172033; outline: 3px solid #c2410c; outline-offset: 1px; }"
+    },
+    {
+      "name": "Topbar",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Full-bleed ink header with brand, menu, name, role and Log out.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-brand\" href=\"#\">Online Quiz Portal</a><nav class=\"ds-menu\"><a href=\"#\" aria-current=\"page\">Quizzes</a><a href=\"#\">Dashboard</a></nav><span class=\"ds-who\"><b>Asha Rao</b> student</span></header>",
+      "css": ".ds-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 40px; padding: 0 24px; background: #172033; color: #fff; } .ds-brand { color: #fff; font-weight: 700; font-size: 1.125rem; text-decoration: none; padding: 18px 0; } .ds-menu { display: flex; gap: 28px; } .ds-menu a { color: #c9d0e3; text-decoration: none; padding: 20px 0 17px; border-bottom: 3px solid transparent; } .ds-menu a:hover { color: #fff; } .ds-menu a[aria-current=page] { color: #fff; border-bottom-color: #f08a5d; } .ds-menu a:focus-visible { outline: 3px solid #f6b08f; outline-offset: 2px; } .ds-who { margin-left: auto; color: #c9d0e3; } .ds-who b { color: #fff; font-weight: 600; }"
+    },
+    {
+      "name": "Grade Chip",
+      "kind": "chip",
+      "refersTo": "grade-chip-a",
+      "description": "States a grade in tables; colour only where a grade is stated.",
+      "html": "<span class=\"ds-chip ds-chip-a\">A</span> <span class=\"ds-chip ds-chip-b\">B</span> <span class=\"ds-chip ds-chip-c\">C</span> <span class=\"ds-chip ds-chip-fail\">Fail</span>",
+      "css": ".ds-chip { display: inline-block; min-width: 2.4em; padding: 1px 10px; border-radius: 999px; font-size: 0.875rem; font-weight: 700; text-align: center; } .ds-chip-a { color: #166534; background: #dcfce7; } .ds-chip-b { color: #1e40af; background: #e0e7ff; } .ds-chip-c { color: #92400e; background: #fef3c7; } .ds-chip-fail { color: #b42318; background: #fde8e7; }"
+    },
+    {
+      "name": "Sheet Panel",
+      "kind": "card",
+      "refersTo": "sheet-panel",
+      "description": "Flat white sheet with a vermilion rule border, vermilion heading and dashed row rules.",
+      "html": "<section class=\"ds-sheet\"><h2>Marking scheme</h2><table><tr><th>Correct</th><td>+4</td></tr><tr><th>Wrong</th><td>-1</td></tr><tr><th>Unanswered</th><td>0</td></tr></table></section>",
+      "css": ".ds-sheet { padding: 20px 22px; background: #fff; border: 1.5px solid #f2c3ad; border-radius: 6px; color: #172033; } .ds-sheet h2 { margin: 0 0 6px; color: #c2410c; font-size: 0.9375rem; font-weight: 700; } .ds-sheet table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; } .ds-sheet th, .ds-sheet td { padding: 9px 0; border-bottom: 1px dashed #f2c3ad; text-align: left; font-weight: 400; } .ds-sheet td { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-sheet tr:last-child > * { border-bottom: 0; }"
+    },
+    {
+      "name": "Answer Bubble",
+      "kind": "custom",
+      "refersTo": "answer-bubble",
+      "description": "Signature: a lettered OMR bubble that fills with ink in 120ms when chosen.",
+      "html": "<label class=\"ds-option\"><input type=\"radio\" name=\"ds-q\"><span class=\"ds-bubble\">A</span><span>Mutable list</span></label><label class=\"ds-option\"><input type=\"radio\" name=\"ds-q\" checked><span class=\"ds-bubble\">B</span><span>Immutable tuple</span></label>",
+      "css": ".ds-option { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px 8px 8px; border-radius: 8px; cursor: pointer; color: #172033; } .ds-option:hover { background: #fdf1eb; } .ds-option input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-bubble { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid #c2410c; border-radius: 50%; color: #c2410c; font-size: 0.875rem; font-weight: 700; transition: background-color 0.12s ease-out, border-color 0.12s ease-out, color 0.12s ease-out; } .ds-option input:checked + .ds-bubble { background: #172033; border-color: #172033; color: #fff; } .ds-option input:checked ~ span:last-child { font-weight: 600; } .ds-option input:focus-visible + .ds-bubble { outline: 3px solid #c2410c; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-bubble { transition: none; } }"
+    },
+    {
+      "name": "Marked Bubbles",
+      "kind": "custom",
+      "refersTo": "answer-bubble-small",
+      "description": "Signature: the marked sheet; the pick filled with ink, the answer key in the examiner's vermilion ring.",
+      "html": "<span class=\"ds-marked\"><span class=\"ds-sb\">A</span><span class=\"ds-sb ds-sb-picked\">B</span><span class=\"ds-sb ds-sb-key\">C</span><span class=\"ds-sb\">D</span></span>",
+      "css": ".ds-marked { display: flex; gap: 6px; } .ds-sb { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid #c2410c; border-radius: 50%; color: #c2410c; font-size: 0.75rem; font-weight: 700; } .ds-sb-picked { background: #172033; border-color: #172033; color: #fff; } .ds-sb-key { outline: 2px solid #c2410c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Grade Bubbles",
+      "kind": "custom",
+      "refersTo": "grade-bubble",
+      "description": "Every grade band printed as a ring; the earned one fills with its grade colour.",
+      "html": "<p class=\"ds-grades\"><span class=\"ds-gb\">A</span><span class=\"ds-gb ds-gb-earned\" style=\"--earned:#1e40af\">B</span><span class=\"ds-gb\">C</span><span class=\"ds-gb\">Fail</span></p>",
+      "css": ".ds-grades { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; } .ds-gb { display: grid; place-items: center; min-width: 52px; height: 52px; padding: 0 14px; border: 2px solid #c2410c; border-radius: 999px; color: #c2410c; font-size: 1.25rem; font-weight: 800; } .ds-gb-earned { background: var(--earned); border-color: var(--earned); color: #fff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Self-Marking Answer Sheet",
+    "overview": "Every surface is a printed OMR answer sheet. White sheets lie on a cool grey-blue ground; the sheet's own printed furniture (bubble rings and their letters, question numbers, panel headings, dashed row rules) is in OMR vermilion, and everything the person does or acts with (the header bar, primary buttons, filled bubbles) is in blue-black ballpoint ink. A choice is a lettered bubble filled with ink; a result comes back as the same sheet, marked, with the arithmetic written out.\n\nDensity is calm and legible at projector distance: one column of questions at most 840px wide, generous 44 to 48px targets, tabular numerals wherever a number is read. The system is flat paper with one soft lift reserved for data tables. It is offline by construction: system fonts only, no images, no JavaScript, so state lives in native form controls and CSS selectors.\n\nThe world refuses the category default of blue-button LMS cards: there are no card grids, no gradient heroes, no icon tiles.",
+    "keyCharacteristics": [
+      "Two inks with fixed jobs: blue-black for action and marks, vermilion for print.",
+      "Lettered circular bubbles as the single interaction signature.",
+      "Dashed vermilion rules divide rows on any sheet; solid cool lines divide data tables.",
+      "Grade colours appear only where a grade is stated.",
+      "System sans throughout, tabular numerals for every score."
+    ],
+    "rules": [
+      { "name": "The Two Inks Rule", "body": "Blue-black is what a person writes or presses; vermilion is what the sheet printed. A filled bubble is never vermilion and a button is never vermilion.", "section": "colors" },
+      { "name": "The Grade-Only Colour Rule", "body": "Green, blue, amber and red appear only on a grade chip or grade bubble. They never colour a button, heading or panel.", "section": "colors" },
+      { "name": "The Tabular Score Rule", "body": "Every number that is read as a score, count or mark (question numbers included) uses tabular numerals and sits right-aligned in its column.", "section": "typography" },
+      { "name": "The System Face Rule", "body": "Only the system stack ships. The exam laptop is offline; no web font is ever loaded.", "section": "typography" },
+      { "name": "The Printed-Not-Floating Rule", "body": "Answer sheets and sheet panels carry no shadow; only tables of data lift.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do fill a chosen bubble with Ballpoint Blue-Black (#172033) and nothing else.",
+      "Do print sheet furniture (rings, question numbers, panel headings, dashed rules) in OMR Vermilion (#c2410c).",
+      "Do mark the answer key with the examiner's ring: a 2px vermilion outline offset 2px.",
+      "Do use tabular, right-aligned numerals for every score and count.",
+      "Do keep controls at 44px or taller and give every focus a 3px vermilion outline.",
+      "Do honour prefers-reduced-motion by dropping all transitions."
+    ],
+    "donts": [
+      "Don't load web fonts, images or scripts; the system stack and native controls are the whole toolkit.",
+      "Don't use vermilion for buttons, filled bubbles or body text.",
+      "Don't use grade green, blue, amber or red outside a grade chip or grade bubble.",
+      "Don't put shadows on answer sheets or sheet panels; only data tables lift.",
+      "Don't build card grids, gradient heroes or icon tiles; content lives on sheets and in tables."
+    ]
+  }
+}

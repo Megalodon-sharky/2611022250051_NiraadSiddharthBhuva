@@ -1,0 +1,33 @@
+<header class="page-head">
+  <h1>$title</h1>
+  <p class="lede">Submitted on $taken_at</p>
+</header>
+<div class="result">
+  <section class="sheet-panel" aria-labelledby="grade-title">
+    <h2 id="grade-title">Grade<span class="visually-hidden">: $grade</span></h2>
+    <p class="grade-row" aria-hidden="true">$grade_bubbles</p>
+    <h2 class="sheet-panel__next" id="working-title">How your score was worked out</h2>
+    <table class="scheme working" aria-labelledby="working-title">
+      <tbody>
+        <tr><th scope="row">Correct</th><td class="num">$correct × (+4)</td><td class="num">$correct_marks</td></tr>
+        <tr><th scope="row">Wrong</th><td class="num">$wrong × (−1)</td><td class="num">$wrong_marks</td></tr>
+        <tr><th scope="row">Unanswered</th><td class="num">$unanswered × 0</td><td class="num">0</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row" colspan="2">Sum</th><td class="num">$raw</td></tr>
+        <tr><th scope="row" colspan="2">Score (never below 0)</th><td class="num">$score / $total</td></tr>
+        <tr><th scope="row" colspan="2">Percentage</th><td class="num">$percent%</td></tr>
+      </tfoot>
+    </table>
+  </section>
+  <section class="sheet-panel" aria-labelledby="marked-title">
+    <h2 id="marked-title">Marked answer sheet</h2>
+    <ol class="marked-list">
+$marked_rows
+    </ol>
+  </section>
+</div>
+<p class="actions">
+  <a class="btn btn--primary" href="/dashboard">Go to my dashboard</a>
+  <a class="btn btn--ghost" href="/quizzes">Back to quizzes</a>
+</p>

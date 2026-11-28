@@ -1,0 +1,41 @@
+<header class="page-head">
+  <h1>Quizzes</h1>
+  <p class="lede">$intro</p>
+</header>
+<div class="split">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Quiz title</th>
+          <th scope="col" class="num">Number of questions</th>
+          <th scope="col" class="num">Total marks</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+$rows
+      </tbody>
+    </table>
+  </div>
+  <aside class="sheet-panel" aria-labelledby="scheme-title">
+    <h2 id="scheme-title">Marking scheme</h2>
+    <table class="scheme">
+      <tbody>
+        <tr><th scope="row">Correct answer</th><td class="num">+4</td></tr>
+        <tr><th scope="row">Wrong answer</th><td class="num">−1</td></tr>
+        <tr><th scope="row">Unanswered</th><td class="num">0</td></tr>
+        <tr><th scope="row">Lowest possible score</th><td class="num">0</td></tr>
+      </tbody>
+    </table>
+    <h2 class="sheet-panel__next">Grades</h2>
+    <table class="scheme">
+      <tbody>
+        <tr><th scope="row"><span class="grade-chip grade-chip--a">A</span></th><td class="num">80% and above</td></tr>
+        <tr><th scope="row"><span class="grade-chip grade-chip--b">B</span></th><td class="num">60–79%</td></tr>
+        <tr><th scope="row"><span class="grade-chip grade-chip--c">C</span></th><td class="num">40–59%</td></tr>
+        <tr><th scope="row"><span class="grade-chip grade-chip--fail">Fail</span></th><td class="num">Below 40%</td></tr>
+      </tbody>
+    </table>
+  </aside>
+</div>

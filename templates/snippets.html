@@ -1,0 +1,113 @@
+<!-- Small reusable pieces of HTML. Each block starts on a line holding only its
+     name in a comment, and app.py renders it with snippet("name", ...). -->
+
+<!-- nav -->
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="/quizzes">Online Quiz Portal</a>
+    <nav class="menu" aria-label="Main">
+      <a href="/quizzes"$quizzes_current>Quizzes</a>
+      <a href="/dashboard"$dashboard_current>Dashboard</a>
+    </nav>
+    <div class="who">
+      <span class="who__id"><span class="who__name">$name</span> <span class="who__role">$role</span></span>
+      <form method="post" action="/logout">
+        <button class="btn btn--ghost btn--small" type="submit">Log out</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<!-- alert -->
+<p class="alert alert--$kind" role="$role">$message</p>
+
+<!-- intro_student -->
+Pick a quiz to attempt. Each quiz can be submitted only once.
+
+<!-- intro_teacher -->
+Teachers can view the quizzes but not attempt them. Every student's score is on the Dashboard.
+
+<!-- quiz_row -->
+<tr>
+  <th scope="row">$title</th>
+  <td class="num">$questions</td>
+  <td class="num">$marks</td>
+  <td>$status</td>
+</tr>
+
+<!-- status_open -->
+<a class="btn btn--primary btn--small" href="/quiz/$id" aria-label="Start quiz: $title">Start quiz</a>
+
+<!-- status_attempted -->
+<span class="badge">Attempted</span>
+<a class="link" href="/result/$id" aria-label="View result: $title">View result</a>
+
+<!-- status_teacher -->
+<span class="muted">Students only</span>
+
+<!-- question -->
+<fieldset class="question">
+  <legend><span class="question__no">Q$number</span> $text</legend>
+  <div class="options">
+$options
+    <label class="option option--skip">
+      <input type="radio" name="q$qid" value="">
+      <span class="bubble" aria-hidden="true"></span>
+      <span class="option__text">Leave unanswered (0 marks)</span>
+    </label>
+  </div>
+</fieldset>
+
+<!-- option -->
+<label class="option">
+  <input type="radio" name="q$qid" value="$key">
+  <span class="bubble">$key</span>
+  <span class="option__text">$text</span>
+</label>
+
+<!-- grade_bubble -->
+<span class="grade-bubble $state">$letter</span>
+
+<!-- mark_bubble -->
+<span class="bubble bubble--small bubble--$state">$letter</span>
+
+<!-- marked_row -->
+<li class="marked marked--$verdict">
+  <span class="marked__no">Q$number</span>
+  <span class="marked__text">$text</span>
+  <span class="marked__bubbles" aria-hidden="true">$bubbles</span>
+  <span class="marked__note">$note</span>
+  <span class="marked__marks">$marks</span>
+</li>
+
+<!-- attempt_row -->
+<tr>
+  <th scope="row"><a class="link" href="/result/$quiz_id">$title</a></th>
+  <td>$taken_at</td>
+  <td class="num">$correct</td>
+  <td class="num">$wrong</td>
+  <td class="num">$unanswered</td>
+  <td class="num">$score / $total</td>
+  <td class="num">$percent%</td>
+  <td><span class="grade-chip grade-chip--$grade_class">$grade</span></td>
+</tr>
+
+<!-- no_attempts -->
+<tr>
+  <td class="empty" colspan="8">No attempts yet. <a class="link" href="/quizzes">Pick a quiz</a> to get your first score.</td>
+</tr>
+
+<!-- sheet_head -->
+<th scope="col" class="num">$title <span class="sub">out of $total</span></th>
+
+<!-- sheet_row -->
+<tr>
+  <th scope="row">$name <span class="sub">$username</span></th>
+  $cells
+</tr>
+
+<!-- sheet_cell -->
+<td class="num">$score / $total <span class="grade-chip grade-chip--$grade_class">$grade</span></td>
+
+<!-- sheet_empty -->
+<td class="num muted">Not attempted</td>

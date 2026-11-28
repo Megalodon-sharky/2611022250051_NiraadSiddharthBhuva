@@ -1,0 +1,12 @@
+<header class="page-head">
+  <h1>$title</h1>
+  <p class="lede">$count questions · $total marks · +4 correct, −1 wrong, 0 unanswered</p>
+</header>
+$alert
+<form class="quiz" method="post" action="/quiz/$id">
+$questions
+  <div class="quiz__submit">
+    <p class="note">You can submit this quiz only once, with at least one question answered.</p>
+    <button class="btn btn--primary" type="submit">Submit answers</button>
+  </div>
+</form>
